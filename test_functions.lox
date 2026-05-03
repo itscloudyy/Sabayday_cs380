@@ -1,0 +1,29 @@
+fun add(a, b) {
+  return a + b;
+}
+
+fun greeting(name) {
+  return "Hello, " + name + "!";
+}
+
+fun factorial(n) {
+  if (n <= 1) {
+    return 1;
+  }
+  return n * factorial(n - 1);
+}
+
+print add(5, 3);
+print greeting("World");
+print factorial(5);
+
+// Test local function and closure
+fun outer() {
+  var x = 10;
+  fun inner() {
+    return x + 5;
+  }
+  return inner();
+}
+
+print outer();

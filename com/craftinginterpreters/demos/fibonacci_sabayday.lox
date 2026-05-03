@@ -1,0 +1,11 @@
+var a = 0;
+var b = 1;
+print a;
+print b;
+var c = a + b;
+while (c <= 55) {
+    print c;
+    a = b;
+    b = c;
+    c = a + b;
+}

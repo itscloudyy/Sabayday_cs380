@@ -26,6 +26,31 @@ class AstPrinter implements Expr.Visitor<String> {
 		return parenthesize(expr.operator.lexeme, expr.right);
 	}
 
+	@Override
+	public String visitVariableExpr(Expr.Variable expr) {
+		return expr.name.lexeme;
+	}
+
+	@Override
+	public String visitAssignExpr(Expr.Assign expr) {
+		return parenthesize("assign", expr.value);
+	}
+
+	@Override
+	public String visitCallExpr(Expr.Call expr) {
+		Expr[] exprs = new Expr[expr.arguments.size() + 1];
+		exprs[0] = expr.callee;
+		for (int i = 0; i < expr.arguments.size(); i++) {
+			exprs[i + 1] = expr.arguments.get(i);
+		}
+		return parenthesize("call", exprs);
+	}
+
+	@Override
+	public String visitLogicalExpr(Expr.Logical expr) {
+		return parenthesize(expr.operator.lexeme, expr.left, expr.right);
+	}
+
 	private String parenthesize(String name, Expr... exprs) {
 		StringBuilder builder = new StringBuilder();
 
